@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.8](https://github.com/sosheskaz/healthchecksio-cli/compare/v1.4.7...v1.4.8) (2026-12-02)
+
+
+### Dependencies
+
+* **go:** update dependency go to v1.27.4 ([#208](https://github.com/sosheskaz/healthchecksio-cli/issues/208)) ([7bc8341](https://github.com/sosheskaz/healthchecksio-cli/commit/7bc8341171c7babf13fe9c7d7e22c4fa158fd395))
+
 ## [1.4.7](https://github.com/sosheskaz/healthchecksio-cli/compare/v1.4.6...v1.4.7) (2026-11-01)
 
 
