@@ -2,7 +2,7 @@
 YAMLLINT_CONFIG_FILE = ".config/yamllint.yaml"
 
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 golangci-lint = "2.15.0"
 goreleaser = "2.20.3"
 ko = "0.19.1"
