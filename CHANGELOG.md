@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/sosheskaz/healthchecksio-cli/compare/v1.4.8...v1.5.0) (2026-12-09)
+
+
+### Features
+
+* **release:** publish an offline-buildable source archive ([#221](https://github.com/sosheskaz/healthchecksio-cli/issues/221)) ([1f308b2](https://github.com/sosheskaz/healthchecksio-cli/commit/1f308b2e16db1270b19d8f05f81f4dcef1f4ec6e))
+
+
+### Dependencies
+
+* **go:** update dependency go to v1.27.5 ([#220](https://github.com/sosheskaz/healthchecksio-cli/issues/220)) ([10a50fa](https://github.com/sosheskaz/healthchecksio-cli/commit/10a50fa72baed1f9f84ec46b5a245ca6e7d5a4fd))
+
 ## [1.4.8](https://github.com/sosheskaz/healthchecksio-cli/compare/v1.4.7...v1.4.8) (2026-12-02)
 
 
