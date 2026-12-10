@@ -17,4 +17,4 @@ zizmor = "1.33.1"
 node = "26.14.0"
 # libzip 3.2.2 lacks the provenance attestation present on 3.2.0.
 "npm:renovate" = { version = "44.264.1", allow_builds = ["re2"], trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
-"npm:release-please" = "17.11.2"
+"npm:release-please" = "17.12.0"
