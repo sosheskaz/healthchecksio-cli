@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"uuid"
 )
@@ -14,6 +15,9 @@ const (
 	// DefaultBaseURL is the default base URL for the healthchecks.io API.
 	DefaultBaseURL = "https://hc-ping.com"
 )
+
+// Slug ping routes use a single URL-safe identifier for each path segment.
+var slugPingSegment = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
 
 type checkOptions struct {
 	client  *http.Client
@@ -58,7 +62,7 @@ func NewUUIDCheck(id uuid.UUID, opts ...CheckOption) (*Check, error) {
 		baseURL = options.baseURL
 	}
 
-	checkURL, err := url.JoinPath(baseURL, id.String())
+	checkURL, err := url.JoinPath(baseURL, url.PathEscape(id.String()))
 	if err != nil {
 		return nil, BadConfigError{Message: fmt.Sprintf("failed to construct URL from %q and %q: %+v", baseURL, id.String(), err)}
 	}
@@ -71,11 +75,11 @@ func NewUUIDCheck(id uuid.UUID, opts ...CheckOption) (*Check, error) {
 
 // NewSlugCheck creates a new health check for the given ping key and slug.
 func NewSlugCheck(pingKey, slug string, opts ...CheckOption) (*Check, error) {
-	if pingKey == "" {
-		return nil, BadConfigError{Message: "pingKey must not be empty"}
+	if !slugPingSegment.MatchString(pingKey) {
+		return nil, BadConfigError{Message: "ping key must contain only ASCII letters, digits, underscores, or hyphens"}
 	}
-	if slug == "" {
-		return nil, BadConfigError{Message: "slug must not be empty"}
+	if !slugPingSegment.MatchString(slug) {
+		return nil, BadConfigError{Message: "slug must contain only ASCII letters, digits, underscores, or hyphens"}
 	}
 
 	options := &checkOptions{}
@@ -88,7 +92,7 @@ func NewSlugCheck(pingKey, slug string, opts ...CheckOption) (*Check, error) {
 		baseURL = options.baseURL
 	}
 
-	checkURL, err := url.JoinPath(baseURL, pingKey, slug)
+	checkURL, err := url.JoinPath(baseURL, url.PathEscape(pingKey), url.PathEscape(slug))
 	if err != nil {
 		return nil, BadConfigError{Message: fmt.Sprintf("failed to construct URL from %q, pingKey (len %d) and %q: %+v", baseURL, len(pingKey), slug, err)}
 	}
@@ -141,7 +145,7 @@ func (c *Check) Log(ctx context.Context, message string, opts ...RequestOption) 
 // CompleteStatus sends a status ping to the healthchecks.io API with the given exit code.
 func (c *Check) CompleteStatus(ctx context.Context, status int, opts ...RequestOption) error {
 	statusPath := strconv.Itoa(status)
-	completeURL, err := url.JoinPath(c.checkURL, statusPath)
+	completeURL, err := url.JoinPath(c.checkURL, url.PathEscape(statusPath))
 	if err != nil {
 		return BadConfigError{Message: fmt.Sprintf("failed to construct URL from %q and %q: %+v", c.checkURL, statusPath, err)}
 	}

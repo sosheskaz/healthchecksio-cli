@@ -203,6 +203,32 @@ func TestNewSlugCheckUsesInjectedClient(t *testing.T) {
 	}
 }
 
+func TestNewSlugCheckRejectsInvalidPathSegments(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		pingKey string
+		slug    string
+	}{
+		{name: "invalid ping key", pingKey: "ping key", slug: "backup"},
+		{name: "invalid slug", pingKey: "pingkey", slug: "backup job"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			check, err := NewSlugCheck(tc.pingKey, tc.slug)
+			if _, ok := errors.AsType[BadConfigError](err); !ok {
+				t.Fatalf("NewSlugCheck() error = %v, want BadConfigError", err)
+			}
+			if check != nil {
+				t.Fatal("NewSlugCheck() returned a check for invalid input")
+			}
+		})
+	}
+}
+
 type requestRoundTripperFunc func(*http.Request) (*http.Response, error)
 
 func (f requestRoundTripperFunc) RoundTrip(req *http.Request) (*http.Response, error) {
