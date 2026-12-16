@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/sosheskaz/healthchecksio-cli/compare/v1.5.0...v1.5.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **hc:** validate ping URL segments ([#234](https://github.com/sosheskaz/healthchecksio-cli/issues/234)) ([7cc7261](https://github.com/sosheskaz/healthchecksio-cli/commit/7cc726188c1aa24773bc96cb0d4c231068fe40a5))
+
 ## [1.5.0](https://github.com/sosheskaz/healthchecksio-cli/compare/v1.4.8...v1.5.0) (2026-12-09)
 
 
